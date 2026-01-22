@@ -1,0 +1,46 @@
+import json
+
+class Books:
+    def __init__(self):
+        self.load_all()
+
+    def all(self):
+        return self.books
+
+    def get_by_id(self, book_id):
+        self.load_all()
+        for book in self.books:
+            if int(book["id"]) == int(book_id):
+                return book
+        return None
+
+    def create(self, data):
+        data.pop('csrf_token')
+        data['id'] = len(self.books) + 1
+        self.books.append(data)
+
+    def update_by_id(self, book_id, data):
+        data.pop('csrf_token')
+        for i, book in enumerate(self.books):
+            if book['id'] == int(book_id):
+                data['id'] = book_id
+                self.books[i] = data
+                self.save_all()
+                return
+    
+    def sort_by_title(self):
+        self.load_all()
+        return sorted(self.books, key=lambda book: book['title'])
+
+    def save_all(self):
+        with open("books.json", "w") as f:
+            json.dump(self.books, f, indent=4)
+
+    def load_all(self):
+        try:
+            with open("books.json", "r") as f:
+                self.books = json.load(f)
+        except FileNotFoundError:
+            self.books = []
+
+books = Books()
