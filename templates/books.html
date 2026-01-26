@@ -13,6 +13,7 @@
         <th>Autor</th>
         <th>Opis</th>
         <th>Przeczytane?</th>
+        <th>Usuń</th>
     </thead>
     {% for book in books %}
     <tr>
@@ -20,6 +21,11 @@
         <td>{{ book.author }}</td>
         <td>{{ book.description }}</td>
         <td>{{ book.read }}</td>
+        <td>
+        <form action="{{ url_for('delete_book', book_id=book['id']) }}" method="post" class="delete-form">
+                <button type="submit">Usuń</button>
+        </form>
+        </td>
     </tr>
     {% endfor %}
 </table>

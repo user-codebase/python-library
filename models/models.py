@@ -15,12 +15,10 @@ class Books:
         return None
 
     def create(self, data):
-        data.pop('csrf_token')
         data['id'] = len(self.books) + 1
         self.books.append(data)
 
     def update_by_id(self, book_id, data):
-        data.pop('csrf_token')
         for i, book in enumerate(self.books):
             if book['id'] == int(book_id):
                 data['id'] = book_id
@@ -42,5 +40,15 @@ class Books:
                 self.books = json.load(f)
         except FileNotFoundError:
             self.books = []
+
+    def delete_by_id(self, book_id):
+        self.load_all()
+        for i, book in enumerate(self.books):
+            if int(book['id']) == int(book_id):
+                del self.books[i]
+                self.save_all()
+                return True
+        return False
+
 
 books = Books()

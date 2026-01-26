@@ -86,3 +86,36 @@ form input[type="submit"] {
 form input[type="submit"]:hover {
     background-color: #2980b9;
 }
+
+.delete-form {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+}
+
+.delete-form button {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.9em;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.delete-form button:hover {
+    background-color: #c0392b;
+}
+
+.delete-form button:active {
+    transform: scale(0.95);
+}
+
+.delete-form button .icon {
+    font-size: 1em;
+    line-height: 1;
+}
