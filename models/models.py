@@ -15,8 +15,14 @@ class Books:
         return None
 
     def create(self, data):
-        data['id'] = len(self.books) + 1
+        self.load_all()
+        if self.books:
+            new_id = max(book['id'] for book in self.books) + 1
+        else:
+            new_id = 1
+        data['id'] = new_id
         self.books.append(data)
+        self.save_all()
 
     def update_by_id(self, book_id, data):
         for i, book in enumerate(self.books):
@@ -28,7 +34,7 @@ class Books:
     
     def sort_by_title(self):
         self.load_all()
-        return sorted(self.books, key=lambda book: book['title'])
+        return sorted(self.books, key=lambda book: book['title'].lower())
 
     def save_all(self):
         with open("books.json", "w") as f:

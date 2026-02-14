@@ -17,7 +17,7 @@
     </thead>
     {% for book in books %}
     <tr>
-        <td><a href="{{ url_for('book_details', book_id=book.id) }}">{{ book.title }}</a></td>
+        <td><a href="{{ url_for('book_details', book_id=book['id']) }}">{{ book.title }}</a></td>
         <td>{{ book.author }}</td>
         <td>{{ book.description }}</td>
         <td>{{ book.read }}</td>
