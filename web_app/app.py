@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, abort
-from forms import BookForm
+from web_app.forms import BookForm
 from models.models import books
 
 app = Flask(__name__)
