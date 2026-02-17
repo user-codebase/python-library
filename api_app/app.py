@@ -1,5 +1,7 @@
 from flask import Flask, jsonify, request, abort
-from models.models import books
+from models.models import Books
+
+books = Books(app_type="api_app")
 
 app = Flask(__name__)
 

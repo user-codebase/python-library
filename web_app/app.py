@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request, redirect, url_for, abort
 from web_app.forms import BookForm
-from models.models import books
+from models.models import Books
+
+books = Books(app_type="web_app")
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "qwerty"

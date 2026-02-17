@@ -1,7 +1,9 @@
 import json
 
 class Books:
-    def __init__(self):
+    def __init__(self, app_type):
+        self.app_type = app_type
+        self.db = f"{app_type}/books.json"
         self.load_all()
 
     def all(self):
@@ -37,12 +39,12 @@ class Books:
         return sorted(self.books, key=lambda book: book['title'].lower())
 
     def save_all(self):
-        with open("books.json", "w") as f:
+        with open(self.db, "w") as f:
             json.dump(self.books, f, indent=4)
 
     def load_all(self):
         try:
-            with open("books.json", "r") as f:
+            with open(self.db, "r") as f:
                 self.books = json.load(f)
         except FileNotFoundError:
             self.books = []
@@ -56,5 +58,3 @@ class Books:
                 return True
         return False
 
-
-books = Books()
